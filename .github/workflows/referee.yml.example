@@ -1,0 +1,54 @@
+name: AI Code Referee (report-only)
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  referee:
+    name: Advisory evidence report (not a required check)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    continue-on-error: true
+    steps:
+      # Always use approved BASE revision, never candidate workflow or scripts.
+      - name: Checkout trusted base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      # Head is data ONLY; scripts and build config there are never executed.
+      - name: Checkout proposed head as data
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: proposed
+          persist-credentials: false
+          submodules: false
+          lfs: false
+      - name: Pin Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.24.0'
+      - name: Prepare pinned tools
+        run: bash trusted/.referee/setup.sh
+      - name: Produce evidence (never merge or deploy)
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP"/referee-artifact
+          trusted/.referee/venv/bin/python trusted/.referee/review.py             --repo proposed --head "$HEAD_SHA" --base "$BASE_SHA"             --out "$RUNNER_TEMP"/referee-artifact
+      - name: Upload advisory evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: referee-evidence
+          path: ${{ runner.temp }}/referee-artifact
+          if-no-files-found: warn
+          retention-days: 7

@@ -1,0 +1,9 @@
+grant bridge
+budget bridge 2
+bridge root "."
+bridge engine "node" "node"
+bridge engine "lean" "lean-4.8.0-linux/bin/lean"
+let n = bridge_run("node", ["--no-warnings", "driver.mjs"], ["candidate.ts","driver.mjs","fixture.json","contract.lean"], ["observations.json","Candidate.lean"])
+check n.exit == 0
+let l = bridge_run("lean", ["--trust=0","-DwarningAsError=true","Candidate.lean"], ["Candidate.lean"], [])
+print l.exit

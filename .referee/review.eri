@@ -1,0 +1,17 @@
+import "std/json"
+grant files
+budget files 1
+let d = json.parse(read_file("review-input.json"))
+if d.protection_changes > 0 {
+  print "REVIEW_REQUIRED_POLICY_CHANGE"
+} else {
+  if d.source_available == false or (d.slice_sha256 != d.original_sha256 and d.slice_sha256 != d.patch_sha256) {
+    print "REVIEW_REQUIRED_SOURCE_CHANGE"
+  } else {
+    if d.proof_ok == false {
+      print "CHECK_ERROR"
+    } else {
+      if d.violations > 0 { print "FINDING" } else { print "PASS_BOUNDED" }
+    }
+  }
+}

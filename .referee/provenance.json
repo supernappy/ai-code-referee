@@ -1,0 +1,11 @@
+{
+  "source": "synthetic quote fixture authored for this demonstration",
+  "path": "src/actions.ts",
+  "ranges": [
+    [
+      1,
+      14
+    ]
+  ],
+  "synthetic_sha256": "fcb57074ae32bb8d91b611139ac4fba85d91658dc4c8580e892e17ff80a84254"
+}

@@ -1,0 +1,21 @@
+# Local tools and caches
+.referee/venv/
+.referee/strata/
+.referee/node
+.referee/lean-*/
+.referee/lean.tar.zst
+.referee/*.whl
+.referee/__pycache__/
+.referee/run-*/
+.referee/candidate.ts
+.referee/Candidate.lean
+.referee/fixture.json
+.referee/observations.json
+.referee/*.receipts.json
+.referee/*.receipts.sig.json
+# Evidence and local credentials must not be committed
+reports/
+*.pem
+*.key
+identity.json
+.env

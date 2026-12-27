@@ -1,0 +1,20 @@
+{
+  ".referee/original.ts": "fcb57074ae32bb8d91b611139ac4fba85d91658dc4c8580e892e17ff80a84254",
+  ".referee/harness-prefix.ts": "4337f35413ec2d17857f2d7e9cc852bc901a7ac8cd224598f2ac100c8ffe1c40",
+  ".referee/harness-suffix.ts": "5e7f84283426b000c57bedb2f6f40352adb3b6c5833e97f0aefa60cd92f746b8",
+  ".referee/driver.mjs": "ceddb7cea4c0bfb12eb01a8c5df692ff1a8de3bd30184b7deb8fd3424b86635b",
+  ".referee/contract.lean": "3403bf6f42648dfd4487fb42816657e8a04eaefc5cda60f4e888e23c2944196a",
+  ".referee/verify.eri": "56691b0e70d4a194c4115cf000f5fa164a52247ba0527b41e92f92415259f208",
+  ".referee/provenance.json": "bf1bc8c764eaeb8a639a289f39e994f2803cd2c0feedbd3b77f0cdd24edb12c7",
+  ".referee/primitives.py": "eb2d2fe0e1857459a5aa562e1f2b2f004337a792555f84e3c5e668cc9fca8636",
+  ".referee/judge.py": "c6c1dbd99af9f10400a1288fed46f759b4e3b1276cc7457039425d9dd6a5ca87",
+  ".referee/trial.py": "917f57f7de4e333162fc0a284382f5a16ff7555eaa4e6d5dfee647a5f020e29c",
+  ".referee/review.eri": "c6a823e6940e7ee9d73434c6f61159ffc9afb5a6dca780b0307ebf2cd4477fcd",
+  ".referee/review_model.py": "5ad54a282492862d391c0d733ee826eda2495c9e98e2eec71cdc0525697684dd",
+  ".referee/review.py": "e363ba50c5a11c6a9122a4f2f24f62cd945b8506b82f248542e97650984cbcda",
+  ".referee/ci_verifier.py": "07c84968e0179e272395ece3a35716de932a4bcf08c00373d54ccedeb7892d15",
+  ".referee/setup.sh": "c3fe654acd0e8170a355b03aeaa15f034feda312705908828092bbc9e34b5433",
+  ".referee/workflow.yml": "b272f92f533ea7b9cec7ba23727724e0aa807f844efaefb6f69ed767452f637f",
+  ".github/workflows/referee.yml": "b272f92f533ea7b9cec7ba23727724e0aa807f844efaefb6f69ed767452f637f",
+  ".referee/verify_external_head.py": "ca6e5f3f0463a3f05aa0f28b0154dc5b2b96be2792eba401a5e70135e3b7fe50"
+}
